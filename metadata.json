@@ -1,0 +1,6 @@
+{
+  "name": "Life Lessons Deck",
+  "description": "A calm, distraction-free, offline-first web app for storing, organizing, searching, and presenting personal life lessons as editorial slide presentations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

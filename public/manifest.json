@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Life Lessons Deck",
+  "short_name": "Lessons Deck",
+  "description": "A calm, distraction-free, offline-first personal life lessons library and editorial slide presentation deck.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121214",
+  "theme_color": "#121214",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

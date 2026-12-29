@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Life Lessons Deck</title>
+    <meta
+      name="description"
+      content="A calm, distraction-free, offline-first web app for storing, organizing, searching, and presenting personal life lessons as editorial slide presentations."
+    />
+    <meta property="og:title" content="Life Lessons Deck" />
+    <meta
+      property="og:description"
+      content="A calm, distraction-free, offline-first web app for storing, organizing, searching, and presenting personal life lessons as editorial slide presentations."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#121214" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lessons Deck" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('life_lessons_deck_v1:theme');
+          var theme = saved === 'oled' || saved === 'paper' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var colors = { dark: '#121214', oled: '#000000', paper: '#f6f1e7' };
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta && colors[theme]) {
+            meta.setAttribute('content', colors[theme]);
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found — Life Lessons Deck</title>
+    <meta name="theme-color" content="#121214" />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background: #121214;
+        color: #eceae4;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 30rem;
+        text-align: center;
+      }
+      .kicker {
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #c8a265;
+        margin: 0 0 1rem;
+      }
+      h1 {
+        font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, Cambria, serif;
+        font-weight: 400;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        line-height: 1.25;
+        margin: 0 0 1rem;
+      }
+      p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #a19e96;
+        margin: 0 0 2rem;
+      }
+      a {
+        display: inline-block;
+        padding: 0.65rem 1.35rem;
+        border: 1px solid #c8a265;
+        border-radius: 6px;
+        color: #eceae4;
+        text-decoration: none;
+        font-size: 0.875rem;
+        transition: background-color 160ms ease, color 160ms ease;
+      }
+      a:hover {
+        background: #c8a265;
+        color: #121214;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">404</p>
+      <h1>This page is not part of the deck.</h1>
+      <p>The link may be outdated or mistyped. Return to your library to continue reading.</p>
+      <a id="home-link" href="./">Return to Library</a>
+    </main>
+    <script>
+      (function () {
+        var link = document.getElementById('home-link');
+        if (!link) return;
+        var path = (window.location.pathname || '').replace(/[^/]*$/, '');
+        var depth = path.split('/').filter(Boolean).length;
+        // On GitHub Pages project sites (/repo/sub/page), climb back to /repo/; on root sites climb to /
+        var levelsUp = depth > 1 ? depth - 1 : 0;
+        var target = levelsUp === 0 ? './' : new Array(levelsUp + 1).join('../');
+        link.setAttribute('href', target);
+      })();
+    </script>
+  </body>
+</html>
